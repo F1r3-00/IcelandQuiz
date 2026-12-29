@@ -68,7 +68,7 @@ namespace IcelandQ.Services
                     "Mettere il pavimento sopra un phon gigante"
                 },
                 CorrectAnswer = 0,
-                Explanation = "L'Islanda sfrutta molto l'energia geotermica per riscaldare edifici e acqua. La soluzione del drago, per ora, non risulta nei piani energetici."
+                Explanation = "L'Islanda sfrutta molto l'energia geotermica per riscaldare edifici e acqua. È una risorsa importante per la vita quotidiana e per il sistema energetico islandese."
             },
 
             new Question
@@ -338,7 +338,7 @@ namespace IcelandQ.Services
                     "Un frullato di neve"
                 },
                 CorrectAnswer = 0,
-                Explanation = "Dopo una giornata all'aperto, una bevanda calda è una scelta semplice e piacevole. Non serve essere un esploratore polare per apprezzarla."
+                Explanation = "Dopo una giornata all'aperto, una bevanda calda è una scelta semplice e piacevole. È una scelta molto apprezzata dopo una giornata trascorsa all'aperto."
             },
 
             new Question
