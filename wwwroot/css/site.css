@@ -1759,3 +1759,250 @@ body {
     letter-spacing: 3px;
     color: #55e6b5;
 }
+
+/* =========================================
+   ICELAND QUIZ - CROSS-BROWSER MOBILE FIXES
+   ========================================= */
+
+/* Keep the same dark palette regardless of the device appearance setting. */
+:root {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+html {
+    min-width: 320px;
+    min-height: 100%;
+    background-color: #080d18;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+    background-color: #080d18;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent long text and flex children from expanding beyond their cards. */
+.home-content,
+.quiz-container,
+.question-card,
+.result-card,
+.answer-option,
+.answer-text {
+    min-width: 0;
+}
+
+.home-title,
+.home-subtitle,
+.home-description,
+.question-text,
+.answer-text,
+.result-description,
+.result-feedback p {
+    overflow-wrap: anywhere;
+}
+
+/* HOME: allow vertical scrolling on short screens instead of clipping content. */
+body:has(.home-page) {
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body:has(.home-page) .home-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    height: auto;
+    padding: max(24px, env(safe-area-inset-top))
+             max(14px, env(safe-area-inset-right))
+             max(24px, env(safe-area-inset-bottom))
+             max(14px, env(safe-area-inset-left));
+    overflow: visible;
+}
+
+body:has(.home-page) .home-content {
+    width: 100%;
+    max-width: 950px;
+    padding: clamp(20px, 5vh, 48px) clamp(8px, 3vw, 25px);
+}
+
+body:has(.home-page) .home-bottom-label {
+    left: 0;
+    right: 0;
+}
+
+/* QUIZ: include the safe areas and let longer questions scroll naturally. */
+body:has(.quiz-page) {
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body:has(.quiz-page) .quiz-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    height: auto;
+    padding-top: max(24px, env(safe-area-inset-top));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+}
+
+/* RESULTS: do not clip the card on short phones or with larger text settings. */
+body:has(.result-page) {
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body:has(.result-page) .result-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+    padding-top: max(22px, env(safe-area-inset-top));
+    padding-right: max(14px, env(safe-area-inset-right));
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
+    padding-left: max(14px, env(safe-area-inset-left));
+}
+
+@media (max-width: 600px) {
+    body:has(.home-page) .home-page {
+        justify-content: flex-start;
+        gap: 18px;
+    }
+
+    body:has(.home-page) .home-content {
+        flex: 0 0 auto;
+        padding: 18px 8px 12px;
+    }
+
+    body:has(.home-page) .countdown-container {
+        margin-bottom: 28px;
+    }
+
+    body:has(.home-page) .countdown-label {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 14px;
+    }
+
+    body:has(.home-page) .countdown {
+        width: 100%;
+        gap: clamp(6px, 2.5vw, 12px);
+    }
+
+    body:has(.home-page) .countdown-item {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    body:has(.home-page) .countdown-item span {
+        font-size: clamp(25px, 7.5vw, 32px);
+    }
+
+    body:has(.home-page) .countdown-item small {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    body:has(.home-page) .home-eyebrow {
+        max-width: 100%;
+        font-size: clamp(8px, 2.2vw, 9px);
+        letter-spacing: clamp(1.5px, 0.7vw, 3px);
+        gap: 7px;
+        margin-bottom: 18px;
+    }
+
+    body:has(.home-page) .eyebrow-line {
+        flex: 0 1 20px;
+        min-width: 8px;
+    }
+
+    body:has(.home-page) .home-title {
+        font-size: clamp(48px, 14vw, 78px);
+        letter-spacing: clamp(2px, 1.1vw, 5px);
+        line-height: 1.05;
+    }
+
+    body:has(.home-page) .home-title-decoration {
+        margin: 20px auto;
+    }
+
+    body:has(.home-page) .home-subtitle {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.2;
+    }
+
+    body:has(.home-page) .home-description {
+        max-width: 34rem;
+        padding-inline: 5px;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    body:has(.home-page) .home-start-button {
+        width: min(100%, 320px);
+        min-width: 0;
+        min-height: 54px;
+        margin-top: 28px;
+        padding: 16px 20px;
+        gap: 16px;
+    }
+
+    body:has(.home-page) .home-bottom-info {
+        margin-top: 30px;
+        gap: 8px 10px;
+        line-height: 1.6;
+    }
+
+    /* Footer label returns to normal document flow: no overlap or clipping. */
+    body:has(.home-page) .home-bottom-label {
+        position: relative;
+        inset: auto;
+        padding: 0 10px max(4px, env(safe-area-inset-bottom));
+        text-align: center;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 360px) {
+    body:has(.home-page) .home-content {
+        padding-inline: 2px;
+    }
+
+    body:has(.home-page) .home-title {
+        font-size: clamp(44px, 13.5vw, 50px);
+        letter-spacing: 2px;
+    }
+
+    body:has(.home-page) .home-bottom-info {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+}
+
+/* Landscape phones: keep the page scrollable rather than squeezing it vertically. */
+@media (max-height: 500px) and (orientation: landscape) {
+    body:has(.home-page) .home-page {
+        justify-content: flex-start;
+    }
+
+    body:has(.home-page) .home-content {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    body:has(.home-page) .home-bottom-label {
+        position: relative;
+        inset: auto;
+        padding-bottom: 8px;
+    }
+}
