@@ -1,0 +1,168 @@
+﻿@model IcelandQ.Models.QuizViewModel
+
+@{
+    ViewData["Title"] = "Risultato finale";
+    Layout = "~/Views/Shared/_QuizLayout.cshtml";
+
+    // Calcolo della percentuale
+    int percentage = Model.TotalQuestions > 0
+        ? (int)Math.Round((double)Model.Score / Model.TotalQuestions * 100)
+        : 0;
+
+    // Limitiamo il valore per la rappresentazione grafica
+    int visualPercentage = Math.Clamp(percentage, 0, 100);
+
+    // Messaggi personalizzati
+    string resultTitle;
+    string resultDescription;
+    string resultIcon;
+
+    if (percentage == 100)
+    {
+        resultTitle = "Incredibile!";
+        resultDescription = "Conosci davvero bene l'Islanda. Hai dimostrato una conoscenza eccellente della sua cultura e delle sue tradizioni.";
+        resultIcon = "✦";
+    }
+    else if (percentage >= 70)
+    {
+        resultTitle = "Ottimo lavoro!";
+        resultDescription = "Hai una buona conoscenza dell'Islanda. Hai dimostrato di conoscere molti aspetti della sua storia e cultura.";
+        resultIcon = "✧";
+    }
+    else if (percentage >= 40)
+    {
+        resultTitle = "Buon tentativo!";
+        resultDescription = "Hai ancora qualche curiosità da scoprire sulla terra del fuoco e del ghiaccio. Continua a esplorare!";
+        resultIcon = "◇";
+    }
+    else
+    {
+        resultTitle = "Continua a esplorare!";
+        resultDescription = "Il tuo viaggio alla scoperta dell'Islanda è appena iniziato. Ci sono tante storie e tradizioni da conoscere.";
+        resultIcon = "❄";
+    }
+}
+
+<main class="result-page">
+
+    <!-- BACKGROUND EFFECTS -->
+    <div class="result-glow result-glow-green"></div>
+    <div class="result-glow result-glow-blue"></div>
+    <div class="result-glow result-glow-purple"></div>
+
+    <!-- MAIN CARD -->
+    <section class="result-card">
+
+        <!-- HEADER -->
+        <div class="result-logo">
+            ICELAND QUIZ
+        </div>
+
+        <div class="result-icon">
+            @resultIcon
+        </div>
+
+        <span class="result-eyebrow">
+            IL TUO VIAGGIO È TERMINATO
+        </span>
+
+        <h1 class="result-title">
+            QUIZ COMPLETATO
+        </h1>
+
+        <p class="result-description">
+            Hai terminato il tuo viaggio in Islanda!
+        </p>
+
+        <!-- SCORE CIRCLE -->
+        <div class="score-circle"
+             style="--score: @visualPercentage">
+
+            <div class="score-content">
+
+                <span class="score-percentage">
+                    @percentage%
+                </span>
+
+                <span class="score-label">
+                    RISPOSTE CORRETTE
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL SCORE -->
+        <div class="score-total">
+
+            <span class="score-achieved">
+                @Model.Score
+            </span>
+
+            <span class="score-divider">
+                /
+            </span>
+
+            <span class="score-maximum">
+                @Model.TotalQuestions
+            </span>
+
+        </div>
+
+        <p class="score-caption">
+            PUNTEGGIO FINALE
+        </p>
+
+        <!-- PERSONALIZED FEEDBACK -->
+        <div class="result-feedback">
+
+            <h2>
+                @resultTitle
+            </h2>
+
+            <p>
+                @resultDescription
+            </p>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="result-actions">
+
+            <form asp-controller="Quiz"
+                  asp-action="Restart"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="result-button">
+
+                    <span>RIPROVA IL QUIZ</span>
+
+                    <span class="result-button-arrow">
+                        ↻
+                    </span>
+
+                </button>
+
+            </form>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="result-home-link">
+
+                <span>←</span>
+                Torna alla homepage
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="result-footer">
+        EXPLORE · DISCOVER · LEARN
+    </footer>
+
+</main>

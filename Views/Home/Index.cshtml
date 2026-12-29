@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Discover Iceland";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<main class="home-page">
+
+    <div class="home-background-glow glow-green"></div>
+    <div class="home-background-glow glow-blue"></div>
+    <div class="home-background-glow glow-purple"></div>
+
+    <div class="home-content">
+
+        <div class="countdown-container">
+            <p class="countdown-label">IL VIAGGIO INIZIA TRA</p>
+
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span id="days">00</span>
+                    <small>GIORNI</small>
+                </div>
+
+                <div class="countdown-item">
+                    <span id="hours">00</span>
+                    <small>ORE</small>
+                </div>
+
+                <div class="countdown-item">
+                    <span id="minutes">00</span>
+                    <small>MINUTI</small>
+                </div>
+
+                <div class="countdown-item">
+                    <span id="seconds">00</span>
+                    <small>SECONDI</small>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="home-eyebrow">
+            <span class="eyebrow-line"></span>
+            THE LAND OF FIRE AND ICE
+            <span class="eyebrow-line"></span>
+        </div>
+
+        <h1 class="home-title">
+            ICELAND
+        </h1>
+
+        <div class="home-title-decoration">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <h2 class="home-subtitle">
+            Discover the unknown.
+        </h2>
+
+        <p class="home-description">
+            Mettiti alla prova e scopri quanto conosci
+            la cultura, la storia e le tradizioni islandesi.
+        </p>
+
+        <a asp-controller="Quiz"
+           asp-action="Index"
+           class="home-start-button">
+
+            <span>INIZIA IL QUIZ</span>
+            <span class="button-arrow">→</span>
+
+        </a>
+
+        <div class="home-bottom-info">
+            <span>10 DOMANDE</span>
+            <span class="info-separator">•</span>
+            <span>DIFFICOLTÀ MEDIA</span>
+            <span class="info-separator">•</span>
+            <span>CULTURA ISLANDESE</span>
+        </div>
+
+    </div>
+
+    <div class="home-bottom-label">
+        ICELAND QUIZ
+        <span>EXPLORE · DISCOVER · LEARN</span>
+    </div>
+
+</main>
+
+@section Scripts {
+    <script>
+        const departureDate = new Date("2027-01-01T00:00:00+01:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = departureDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("countdown").innerHTML =
+                    "<span class='countdown-finished'>IL VIAGGIO È INIZIATO!</span>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(days).padStart(2, "0");
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+}

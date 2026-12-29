@@ -1,0 +1,213 @@
+﻿@model IcelandQ.Models.QuizViewModel
+
+@{
+    ViewData["Title"] = "Discover Iceland";
+    Layout = "~/Views/Shared/_QuizLayout.cshtml";
+
+    int progress = Model.TotalQuestions > 0
+        ? (int)(((double)(Model.CurrentQuestionIndex + 1) / Model.TotalQuestions) * 100)
+        : 0;
+
+    string[] letters = { "A", "B", "C", "D" };
+}
+
+<main class="quiz-page">
+
+    <div class="quiz-container">
+
+        <!-- INTRODUZIONE -->
+        <header class="quiz-header">
+
+            <h1 class="quiz-title">
+                Discover Iceland
+            </h1>
+
+            <p class="quiz-subtitle">
+                Quanto conosci la terra del fuoco e del ghiaccio?
+            </p>
+
+        </header>
+
+        @if (Model.CurrentQuestion != null)
+        {
+            <!-- PROGRESS BAR -->
+            <section class="progress-section">
+
+                <div class="progress-info">
+                    <span>
+                        DOMANDA @(Model.CurrentQuestionIndex + 1)
+                        / @Model.TotalQuestions
+                    </span>
+
+                    <span>@progress%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill"
+                         style="width: @progress%">
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- DOMANDA -->
+            <section class="question-card">
+
+                <div class="question-number">
+                    DOMANDA @(Model.CurrentQuestionIndex + 1)
+                </div>
+
+                <h2 class="question-text">
+                    @Model.CurrentQuestion.Text
+                </h2>
+
+                <!-- RISPOSTE -->
+                <div class="answers-list">
+
+                    @if (Model.IsCorrect == null)
+                    {
+                        <form asp-controller="Quiz"
+                              asp-action="Answer"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            @for (int i = 0; i < Model.CurrentQuestion.Answers.Count; i++)
+                            {
+                                <button type="submit"
+                                        name="selectedAnswer"
+                                        value="@i"
+                                        class="answer-option">
+
+                                    <span class="answer-letter">
+                                        @(i < letters.Length ? letters[i] : (i + 1).ToString())
+                                    </span>
+
+                                    <span class="answer-text">
+                                        @Model.CurrentQuestion.Answers[i]
+                                    </span>
+
+                                    
+
+                                </button>
+                            }
+
+                        </form>
+                    }
+                    else
+                    {
+                        @for (int i = 0; i < Model.CurrentQuestion.Answers.Count; i++)
+                        {
+                            string answerClass = "answer-option";
+
+                            if (i == Model.CurrentQuestion.CorrectAnswer)
+                            {
+                                answerClass += " answer-correct";
+                            }
+                            else if (Model.SelectedAnswer == i)
+                            {
+                                answerClass += " answer-wrong";
+                            }
+
+                            <button type="button"
+                                    class="@answerClass"
+                                    disabled>
+
+                                <span class="answer-letter">
+                                    @(i < letters.Length ? letters[i] : (i + 1).ToString())
+                                </span>
+
+                                <span class="answer-text">
+                                    @Model.CurrentQuestion.Answers[i]
+                                </span>
+
+                                <span class="answer-status">
+                                    @if (i == Model.CurrentQuestion.CorrectAnswer)
+                                    {
+                                        <text>✓</text>
+                                    }
+                                    else if (Model.SelectedAnswer == i)
+                                    {
+                                        <text>✕</text>
+                                    }
+                                </span>
+
+                            </button>
+                        }
+                    }
+
+                </div>
+
+                <!-- FEEDBACK -->
+                @if (Model.IsCorrect.HasValue)
+                {
+                    <div class="feedback-box @(Model.IsCorrect.Value ? "feedback-correct" : "feedback-wrong")">
+
+                        <div class="feedback-heading">
+
+                            @if (Model.IsCorrect.Value)
+                            {
+                                <span class="feedback-icon">✓</span>
+                                <h3>Risposta corretta!</h3>
+                            }
+                            else
+                            {
+                                <span class="feedback-icon">✕</span>
+                                <h3>Risposta sbagliata</h3>
+                            }
+
+                        </div>
+
+                        <p class="feedback-explanation">
+                            @Model.CurrentQuestion.Explanation
+                        </p>
+
+                    </div>
+
+                    <!-- PROSSIMA DOMANDA -->
+                    <div class="button-container">
+
+                        <form asp-controller="Quiz"
+                              asp-action="Next"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <button type="submit" class="quiz-button">
+                                Prossima domanda
+                                <span>→</span>
+                            </button>
+
+                        </form>
+
+                    </div>
+                }
+
+            </section>
+        }
+        else
+        {
+            <section class="question-card empty-state">
+
+                <h2>Quiz completato!</h2>
+
+                <p>Non ci sono altre domande disponibili.</p>
+
+                <form asp-controller="Quiz"
+                      asp-action="Restart"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="quiz-button">
+                        Ricomincia il quiz
+                    </button>
+
+                </form>
+
+            </section>
+        }
+
+    </div>
+
+</main>
