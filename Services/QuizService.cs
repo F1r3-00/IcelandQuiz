@@ -1,4 +1,4 @@
-﻿using IcelandQ.Models;
+using IcelandQ.Models;
 using System.Linq;
 
 namespace IcelandQ.Services
@@ -8,457 +8,457 @@ namespace IcelandQ.Services
         // Numero fisso di domande per ogni partita
         public const int QuestionsPerQuiz = 10;
 
-        // Archivio completo delle domande
+        // Archivio di curiosità islandesi, con domande accessibili e tono leggero
         private readonly List<Question> _questions = new()
         {
             new Question
             {
                 Id = 1,
-                Text = "Da quale lingua deriva principalmente l'islandese moderno?",
+                Text = "In Islanda, cosa puoi trovare facilmente per rilassarti anche quando fuori fa un freddo notevole?",
                 Answers = new()
                 {
-                    "Antico norreno",
-                    "Antico inglese",
-                    "Latino medievale",
-                    "Antico tedesco"
+                    "Una piscina geotermica calda",
+                    "Una spiaggia tropicale con palme",
+                    "Una sauna alimentata da tostapane",
+                    "Una vasca piena di ghiaccio tritato"
                 },
                 CorrectAnswer = 0,
-                Explanation = "L'islandese discende dall'antico norreno, la lingua parlata dai popoli nordici durante l'epoca degli insediamenti."
+                Explanation = "Le piscine geotermiche sono molto diffuse e fanno parte della vita quotidiana islandese: acqua calda, chiacchiere e freddo fuori."
             },
 
             new Question
             {
                 Id = 2,
-                Text = "Cosa indicano tradizionalmente i suffissi -son e -dóttir nei nomi islandesi?",
+                Text = "Quale animale islandese è famoso per avere cinque andature, una delle quali sembra quasi un passo da ballerino?",
                 Answers = new()
                 {
-                    "La regione di provenienza",
-                    "Il mestiere della famiglia",
-                    "Figlio e figlia di un genitore",
-                    "Il nome del villaggio"
+                    "La pecora islandese",
+                    "Il cavallo islandese",
+                    "La volpe artica",
+                    "Il puffin"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Il sistema patronimico utilizza -son per indicare il figlio e -dóttir per indicare la figlia di una persona."
+                CorrectAnswer = 1,
+                Explanation = "Il cavallo islandese possiede andature particolari, tra cui il tölt, un'andatura molto fluida e comoda."
             },
 
             new Question
             {
                 Id = 3,
-                Text = "Dove si riuniva originariamente l'antica assemblea Alþingi?",
+                Text = "Come si chiama il piccolo uccello dal becco colorato che è diventato una specie di mascotte dell'Islanda?",
                 Answers = new()
                 {
-                    "Reykjavík",
-                    "Þingvellir",
-                    "Akureyri",
-                    "Húsavík"
+                    "Pinguino da spiaggia",
+                    "Pulcinella di mare",
+                    "Pappagallo artico",
+                    "Gabbiano arcobaleno"
                 },
                 CorrectAnswer = 1,
-                Explanation = "Alþingi venne istituita intorno al 930 e si riuniva nella pianura di Þingvellir."
+                Explanation = "La pulcinella di mare, chiamata anche puffin, è molto amata e riconoscibile grazie al suo becco colorato."
             },
 
             new Question
             {
                 Id = 4,
-                Text = "Quanti sono tradizionalmente gli Yule Lads del folklore natalizio islandese?",
+                Text = "Qual è il modo più islandese di sfruttare il calore che arriva dal sottosuolo?",
                 Answers = new()
                 {
-                    "7",
-                    "9",
-                    "12",
-                    "13"
+                    "Scaldare case e acqua con energia geotermica",
+                    "Usare un drago come termosifone",
+                    "Accendere falò in ogni salotto",
+                    "Mettere il pavimento sopra un phon gigante"
                 },
-                CorrectAnswer = 3,
-                Explanation = "Gli Yule Lads sono tredici figure folkloristiche che arrivano una alla volta durante il periodo natalizio."
+                CorrectAnswer = 0,
+                Explanation = "L'Islanda sfrutta molto l'energia geotermica per riscaldare edifici e acqua. La soluzione del drago, per ora, non risulta nei piani energetici."
             },
 
             new Question
             {
                 Id = 5,
-                Text = "Secondo la tradizione natalizia islandese, dove lasciano i bambini una scarpa per ricevere un regalo?",
+                Text = "Che cos'è lo skyr, uno degli alimenti più conosciuti dell'Islanda?",
                 Answers = new()
                 {
-                    "Davanti alla porta",
-                    "Sul davanzale della finestra",
-                    "Sotto il letto",
-                    "Vicino all'albero di Natale"
+                    "Un formaggio stagionato piccantissimo",
+                    "Un prodotto lattiero-caseario denso, simile allo yogurt",
+                    "Una zuppa di ghiaccio",
+                    "Un tipo di pane al carbone"
                 },
                 CorrectAnswer = 1,
-                Explanation = "I bambini islandesi collocano una scarpa sul davanzale della finestra in attesa della visita degli Yule Lads."
+                Explanation = "Lo skyr è un prodotto lattiero-caseario tradizionale, cremoso e denso, spesso mangiato a colazione o come spuntino."
             },
 
             new Question
             {
                 Id = 6,
-                Text = "Che cosa significa il termine Jólabókaflóð?",
+                Text = "In Islanda, cosa sono gli Yule Lads?",
                 Answers = new()
                 {
-                    "Festa delle luci invernali",
-                    "Viaggio dei racconti nordici",
-                    "Alluvione di libri natalizia",
-                    "Mercato dei prodotti artigianali"
+                    "Tredici personaggi del folklore natalizio",
+                    "Una squadra di calcio",
+                    "I nomi delle tempeste invernali",
+                    "Tredici tipi di biscotti"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Jólabókaflóð significa letteralmente 'inondazione di libri' e indica la tradizione islandese legata alla pubblicazione e allo scambio di libri durante il periodo natalizio."
+                CorrectAnswer = 0,
+                Explanation = "Gli Yule Lads sono tredici personaggi del folklore natalizio islandese, ognuno con il proprio carattere e le proprie stranezze."
             },
 
             new Question
             {
                 Id = 7,
-                Text = "In quale periodo furono composte molte delle celebri saghe islandesi medievali?",
+                Text = "Secondo la tradizione natalizia islandese, cosa mettono i bambini sul davanzale?",
                 Answers = new()
                 {
-                    "VIII e IX secolo",
-                    "X e XI secolo",
-                    "XIII e XIV secolo",
-                    "XVII e XVIII secolo"
+                    "Una scarpa, sperando in un regalino",
+                    "Un pesce per fare amicizia",
+                    "Un casco da vulcanologo",
+                    "Una ciotola di neve"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Molte saghe islandesi furono messe per iscritto tra il XIII e il XIV secolo, raccontando anche vicende ambientate nei secoli precedenti."
+                CorrectAnswer = 0,
+                Explanation = "I bambini lasciano una scarpa sul davanzale: uno degli Yule Lads può passarci e lasciare un piccolo regalo o una patata."
             },
 
             new Question
             {
                 Id = 8,
-                Text = "Quale funzione hanno tradizionalmente le piscine pubbliche geotermiche in Islanda?",
+                Text = "Quale fenomeno luminoso può trasformare il cielo islandese in uno spettacolo verde e viola?",
                 Answers = new()
                 {
-                    "Sono esclusivamente strutture sportive",
-                    "Sono luoghi di socializzazione e benessere",
-                    "Sono riservate ai turisti",
-                    "Sono utilizzate soltanto per cure mediche"
+                    "L'aurora boreale",
+                    "Le luci di un gigantesco stadio",
+                    "Il riflesso delle alghe sulle nuvole",
+                    "Un tramonto che dura tre settimane"
                 },
-                CorrectAnswer = 1,
-                Explanation = "Le piscine geotermiche sono importanti luoghi di incontro per le comunità islandesi, oltre a essere spazi dedicati al nuoto e al relax."
+                CorrectAnswer = 0,
+                Explanation = "L'aurora boreale può apparire in diverse tonalità, soprattutto verdi ma anche rosse, viola e rosa."
             },
 
             new Question
             {
                 Id = 9,
-                Text = "Che cosa significa approssimativamente il nome Laugavegur, famosa strada di Reykjavík?",
+                Text = "Che cosa può succedere in Islanda durante le giornate estive più vicine al solstizio?",
                 Answers = new()
                 {
-                    "Strada delle montagne",
-                    "Via delle cascate",
-                    "Strada delle sorgenti calde",
-                    "Sentiero dei ghiacciai"
+                    "Il sole resta visibile fino a tarda notte",
+                    "Il sole va in vacanza per un mese",
+                    "Nevica soltanto a mezzogiorno",
+                    "La notte dura esattamente cinque minuti"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Laugavegur può essere tradotto come strada delle sorgenti calde o strada del lavaggio, in riferimento alle antiche sorgenti geotermiche utilizzate per lavare i panni."
+                CorrectAnswer = 0,
+                Explanation = "In estate le notti sono molto luminose e, soprattutto nel nord del Paese, si può osservare il sole di mezzanotte."
             },
 
             new Question
             {
                 Id = 10,
-                Text = "In quale anno venne proclamata la Repubblica d'Islanda?",
+                Text = "Quale odore può ricordarti che l'acqua calda islandese arriva da zone geotermiche?",
                 Answers = new()
                 {
-                    "1918",
-                    "1939",
-                    "1944",
-                    "1952"
+                    "Uova sode o zolfo",
+                    "Popcorn al caramello",
+                    "Profumo di fragole",
+                    "Pane appena sfornato"
                 },
-                CorrectAnswer = 2,
-                Explanation = "La Repubblica d'Islanda venne proclamata il 17 giugno 1944, segnando la fine dell'unione con la Danimarca."
+                CorrectAnswer = 0,
+                Explanation = "In alcune località l'acqua geotermica può avere un odore sulfureo, spesso paragonato a quello delle uova."
             },
 
             new Question
             {
                 Id = 11,
-                Text = "Qual è la capitale dell'Islanda?",
+                Text = "Quale animale puoi incontrare spesso nei paesaggi rurali islandesi, anche quando il vento sembra volerlo portare via?",
                 Answers = new()
                 {
-                    "Akureyri",
-                    "Reykjavík",
-                    "Keflavík",
-                    "Selfoss"
+                    "La pecora",
+                    "Il cammello",
+                    "Il panda",
+                    "Il canguro"
                 },
-                CorrectAnswer = 1,
-                Explanation = "Reykjavík è la capitale e la città più popolosa dell'Islanda."
+                CorrectAnswer = 0,
+                Explanation = "Le pecore sono molto presenti nella campagna islandese e sono ben adattate al clima dell'isola."
             },
 
             new Question
             {
                 Id = 12,
-                Text = "Qual è la valuta ufficiale dell'Islanda?",
+                Text = "Perché il cavallo islandese è particolarmente riconoscibile?",
                 Answers = new()
                 {
-                    "Euro",
-                    "Corona norvegese",
-                    "Corona islandese",
-                    "Corona danese"
+                    "È piccolo e ha un mantello spesso",
+                    "Ha le corna come una renna",
+                    "Può respirare sott'acqua",
+                    "Cambia colore a ogni stagione"
                 },
-                CorrectAnswer = 2,
-                Explanation = "La valuta islandese è la corona islandese, chiamata íslensk króna."
+                CorrectAnswer = 0,
+                Explanation = "Il cavallo islandese è generalmente robusto, relativamente piccolo e dotato di un mantello adatto al clima freddo."
             },
 
             new Question
             {
                 Id = 13,
-                Text = "Come si chiama il fenomeno geologico che produce getti periodici di acqua calda e vapore?",
+                Text = "Che cosa indica la parola islandese 'jökull' presente in molti nomi di luoghi?",
                 Answers = new()
                 {
-                    "Geyser",
-                    "Fiordo",
-                    "Fumarola",
-                    "Glaciazione"
+                    "Ghiacciaio",
+                    "Ristorante",
+                    "Cavallo",
+                    "Arcobaleno"
                 },
                 CorrectAnswer = 0,
-                Explanation = "I geyser sono manifestazioni geotermiche che espellono periodicamente acqua calda e vapore."
+                Explanation = "'Jökull' significa ghiacciaio: per questo compare nei nomi di diversi ghiacciai e luoghi islandesi."
             },
 
             new Question
             {
                 Id = 14,
-                Text = "Qual è il ghiacciaio più grande d'Islanda?",
+                Text = "Quale esperienza è tipica di una visita alla Blue Lagoon?",
                 Answers = new()
                 {
-                    "Langjökull",
-                    "Mýrdalsjökull",
-                    "Vatnajökull",
-                    "Snæfellsjökull"
+                    "Immergersi in acqua geotermica calda",
+                    "Sciare su una pista al coperto",
+                    "Fare snorkeling tra i coralli",
+                    "Dormire dentro un vulcano"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Il Vatnajökull è il ghiacciaio più esteso d'Islanda e uno dei maggiori d'Europa."
+                CorrectAnswer = 0,
+                Explanation = "La Blue Lagoon è una famosa spa geotermica con acqua calda e ricca di minerali."
             },
 
             new Question
             {
                 Id = 15,
-                Text = "In quale oceano si trova l'Islanda?",
+                Text = "Quale di questi piatti islandesi è noto per essere a base di squalo fermentato?",
                 Answers = new()
                 {
-                    "Oceano Pacifico",
-                    "Oceano Atlantico",
-                    "Oceano Indiano",
-                    "Oceano Artico"
+                    "Hákarl",
+                    "Skyr",
+                    "Pylsur",
+                    "Kleinur"
                 },
-                CorrectAnswer = 1,
-                Explanation = "L'Islanda si trova nell'Atlantico settentrionale, tra la Groenlandia e l'Europa."
+                CorrectAnswer = 0,
+                Explanation = "L'hákarl è una preparazione tradizionale a base di squalo fermentato. È famoso anche per il suo odore e sapore molto intensi."
             },
 
             new Question
             {
                 Id = 16,
-                Text = "Qual è il nome del famoso vulcano islandese la cui eruzione del 2010 causò gravi disagi al traffico aereo europeo?",
+                Text = "Se in Islanda ordini un 'pylsa', cosa è probabile che ti servano?",
                 Answers = new()
                 {
-                    "Hekla",
-                    "Katla",
-                    "Eyjafjallajökull",
-                    "Askja"
+                    "Un hot dog",
+                    "Una torta al cioccolato",
+                    "Una zuppa di lava",
+                    "Un gelato al merluzzo"
                 },
-                CorrectAnswer = 2,
-                Explanation = "L'eruzione dell'Eyjafjallajökull del 2010 produsse una nube di cenere che interferì con il traffico aereo."
+                CorrectAnswer = 0,
+                Explanation = "'Pylsa' è il termine islandese per hot dog. È uno spuntino molto popolare, spesso servito con diversi condimenti."
             },
 
             new Question
             {
                 Id = 17,
-                Text = "Quale animale è particolarmente associato ai paesaggi islandesi?",
+                Text = "Quale materiale naturale può rendere alcune spiagge islandesi completamente nere?",
                 Answers = new()
                 {
-                    "Pinguino imperatore",
-                    "Pulcinella di mare",
-                    "Koala",
-                    "Panda gigante"
+                    "La sabbia di origine vulcanica",
+                    "Il carbone delle miniere",
+                    "Il cacao in polvere",
+                    "La cenere dei barbecue"
                 },
-                CorrectAnswer = 1,
-                Explanation = "Il pulcinella di mare, o puffin, è uno degli uccelli più caratteristici delle coste islandesi."
+                CorrectAnswer = 0,
+                Explanation = "Molte spiagge nere islandesi devono il loro colore a sabbie e frammenti di origine vulcanica."
             },
 
             new Question
             {
                 Id = 18,
-                Text = "Come si chiama il famoso percorso turistico che comprende Þingvellir, Geysir e Gullfoss?",
+                Text = "Cosa dovresti fare se il vento islandese prova a strapparti la portiera dell'auto?",
                 Answers = new()
                 {
-                    "Silver Circle",
-                    "Arctic Route",
-                    "Golden Circle",
-                    "Diamond Route"
+                    "Aprirla con attenzione e tenerla saldamente",
+                    "Lasciarla spalancata per far passare il vento",
+                    "Chiedere a un puffin di tenerla",
+                    "Usarla come vela"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Il Golden Circle è uno degli itinerari turistici più conosciuti dell'Islanda."
+                CorrectAnswer = 0,
+                Explanation = "I venti possono essere molto forti: è importante aprire le portiere con cautela e tenerle saldamente per evitare danni."
             },
 
             new Question
             {
                 Id = 19,
-                Text = "Quale fenomeno naturale è possibile osservare in Islanda durante le notti buie e con condizioni favorevoli?",
+                Text = "Quale oggetto è particolarmente utile da portare in viaggio in Islanda, dove il tempo può cambiare rapidamente?",
                 Answers = new()
                 {
-                    "Aurora boreale",
-                    "Eclissi solare permanente",
-                    "Pioggia di meteoriti quotidiana",
-                    "Luce zodiacale costante"
+                    "Una giacca impermeabile",
+                    "Un ventaglio per il deserto",
+                    "Un ombrellone da spiaggia gigante",
+                    "Un costume da bagno come unico indumento"
                 },
                 CorrectAnswer = 0,
-                Explanation = "L'aurora boreale è un fenomeno luminoso causato dall'interazione tra particelle cariche e atmosfera terrestre."
+                Explanation = "Una giacca impermeabile e antivento è molto utile: pioggia e vento possono arrivare anche quando poco prima c'era il sole."
             },
 
             new Question
             {
                 Id = 20,
-                Text = "Quale piatto tradizionale islandese è preparato con carne di squalo fermentata?",
+                Text = "Quale di queste cose è assolutamente normale vedere in una zona geotermica islandese?",
                 Answers = new()
                 {
-                    "Skyr",
-                    "Hákarl",
-                    "Laufabrauð",
-                    "Plokkfiskur"
+                    "Vapore che esce dal terreno",
+                    "Palme che producono ghiaccioli",
+                    "Fontane di cioccolata",
+                    "Neon che indicano il centro della Terra"
                 },
-                CorrectAnswer = 1,
-                Explanation = "L'hákarl è una preparazione tradizionale islandese a base di squalo fermentato e stagionato."
+                CorrectAnswer = 0,
+                Explanation = "In alcune aree geotermiche il calore sotterraneo produce vapore, sorgenti calde e pozze di fango ribollente. Bisogna sempre restare sui percorsi sicuri."
             },
 
             new Question
             {
                 Id = 21,
-                Text = "Quale mare si trova a nord dell'Islanda?",
+                Text = "Come si chiamano le cascate che sembrano quasi uscite da una pubblicità di avventura nordica?",
                 Answers = new()
                 {
-                    "Mar Mediterraneo",
-                    "Mar dei Caraibi",
-                    "Mar di Groenlandia",
-                    "Mar Nero"
+                    "Skógafoss e Seljalandsfoss",
+                    "Cascata Uno e Cascata Due",
+                    "Acqua Alta e Acqua Bassa",
+                    "Splash e Super Splash"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Il Mar di Groenlandia si trova a nord dell'Islanda, tra l'isola e la Groenlandia."
+                CorrectAnswer = 0,
+                Explanation = "Skógafoss e Seljalandsfoss sono due cascate molto conosciute e fotografate dell'Islanda meridionale."
             },
 
             new Question
             {
                 Id = 22,
-                Text = "Quale organizzazione internazionale comprende l'Islanda?",
+                Text = "Quale bevanda calda può essere particolarmente gradita dopo una giornata fredda in Islanda?",
                 Answers = new()
                 {
-                    "Unione Europea",
-                    "NATO",
-                    "ASEAN",
-                    "Mercosur"
+                    "Una cioccolata calda",
+                    "Un bicchiere di acqua di ghiacciaio bollente senza controllo",
+                    "Una granita al vento",
+                    "Un frullato di neve"
                 },
-                CorrectAnswer = 1,
-                Explanation = "L'Islanda è membro della NATO dal 1949, pur non appartenendo all'Unione Europea."
+                CorrectAnswer = 0,
+                Explanation = "Dopo una giornata all'aperto, una bevanda calda è una scelta semplice e piacevole. Non serve essere un esploratore polare per apprezzarla."
             },
 
             new Question
             {
                 Id = 23,
-                Text = "Quale caratteristica geologica rende l'Islanda particolarmente attiva dal punto di vista vulcanico?",
+                Text = "Quale animale marino si può avvistare durante alcune escursioni in barca in Islanda?",
                 Answers = new()
                 {
-                    "Si trova su una sola placca continentale",
-                    "È attraversata dalla dorsale medio-atlantica",
-                    "Si trova al centro della placca euroasiatica",
-                    "È situata sopra una faglia inattiva"
+                    "La balena",
+                    "Il cammello marino",
+                    "Il fenicottero subacqueo",
+                    "Il leone della savana"
                 },
-                CorrectAnswer = 1,
-                Explanation = "L'Islanda si trova sulla dorsale medio-atlantica, dove le placche nordamericana ed euroasiatica si allontanano."
+                CorrectAnswer = 0,
+                Explanation = "Le acque islandesi sono frequentate da diverse specie di balene e le escursioni di avvistamento sono un'attività conosciuta."
             },
 
             new Question
             {
                 Id = 24,
-                Text = "Qual è il nome della famosa cascata islandese conosciuta come 'Cascata degli Dei'?",
+                Text = "Qual è una caratteristica curiosa dei nomi tradizionali islandesi?",
                 Answers = new()
                 {
-                    "Skógafoss",
-                    "Seljalandsfoss",
-                    "Goðafoss",
-                    "Dettifoss"
+                    "Spesso indicano il nome di un genitore con un suffisso",
+                    "Devono contenere il nome di un vulcano",
+                    "Sono sempre composti da tre animali",
+                    "Cambiano ogni volta che nevica"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Goðafoss significa 'cascata degli Dei' ed è una delle cascate più conosciute dell'Islanda."
+                CorrectAnswer = 0,
+                Explanation = "Molti cognomi islandesi sono patronimici o matronimici: per esempio, -son e -dóttir indicano rispettivamente figlio e figlia di una persona."
             },
 
             new Question
             {
                 Id = 25,
-                Text = "Quale prodotto lattiero-caseario è particolarmente diffuso nella tradizione alimentare islandese?",
+                Text = "Quale animale del folklore natalizio islandese è noto per essere una figura decisamente poco rassicurante?",
                 Answers = new()
                 {
-                    "Skyr",
-                    "Mascarpone",
-                    "Ricotta",
-                    "Gorgonzola"
+                    "Il gatto di Natale, Jólakötturinn",
+                    "Il criceto dei regali",
+                    "La renna con gli occhiali",
+                    "Il pinguino postino"
                 },
                 CorrectAnswer = 0,
-                Explanation = "Lo skyr è un prodotto lattiero-caseario tradizionale islandese, dalla consistenza densa e ricco di proteine."
+                Explanation = "Il Jólakötturinn, il Gatto di Natale, è una creatura del folklore islandese. La tradizione lo collega ai vestiti nuovi ricevuti per Natale."
             },
 
             new Question
             {
                 Id = 26,
-                Text = "Quale lingua viene parlata principalmente in Islanda?",
+                Text = "Quale attività è molto apprezzata dagli islandesi e dai visitatori nelle piscine geotermiche?",
                 Answers = new()
                 {
-                    "Danese",
-                    "Norvegese",
-                    "Islandese",
-                    "Svedese"
+                    "Rilassarsi nell'acqua calda anche quando fuori fa freddo",
+                    "Fare gare di tuffi nel ghiaccio senza preparazione",
+                    "Costruire castelli di sabbia",
+                    "Pescare dal bordo della piscina"
                 },
-                CorrectAnswer = 2,
-                Explanation = "L'islandese è la lingua ufficiale e principale del Paese."
+                CorrectAnswer = 0,
+                Explanation = "Le piscine geotermiche sono luoghi di relax e socialità. Il contrasto tra acqua calda e aria fredda fa parte dell'esperienza."
             },
 
             new Question
             {
                 Id = 27,
-                Text = "Quale fenomeno caratterizza le giornate estive islandesi?",
+                Text = "Quale di queste descrizioni si adatta meglio al meteo islandese?",
                 Answers = new()
                 {
-                    "Il sole di mezzanotte",
-                    "La notte polare",
-                    "L'assenza totale di luce",
-                    "Le eclissi quotidiane"
+                    "Può cambiare rapidamente",
+                    "È sempre uguale per tutto il giorno",
+                    "C'è sole garantito ogni pomeriggio",
+                    "Piove soltanto di martedì"
                 },
                 CorrectAnswer = 0,
-                Explanation = "Durante l'estate, soprattutto nei pressi del solstizio, le notti islandesi diventano molto luminose e il sole resta visibile per gran parte della notte."
+                Explanation = "Il tempo in Islanda può cambiare rapidamente: sole, pioggia e vento possono alternarsi anche in poco tempo."
             },
 
             new Question
             {
                 Id = 28,
-                Text = "Quale parco nazionale islandese è famoso per il paesaggio in cui si incontrano le placche tettoniche?",
+                Text = "Cosa rende speciale il pane geotermico islandese, spesso chiamato rúgbrauð?",
                 Answers = new()
                 {
-                    "Vatnajökull",
-                    "Þingvellir",
-                    "Snæfellsjökull",
-                    "Jökulsárgljúfur"
+                    "Può essere cotto lentamente sfruttando il calore del terreno",
+                    "Viene cotto dentro un iceberg",
+                    "È fatto interamente di ghiaccio",
+                    "Deve essere lanciato in aria prima di mangiarlo"
                 },
-                CorrectAnswer = 1,
-                Explanation = "Il parco nazionale di Þingvellir si trova in una zona geologica legata alla separazione delle placche nordamericana ed euroasiatica."
+                CorrectAnswer = 0,
+                Explanation = "In alcune tradizioni il rúgbrauð viene cotto lentamente sfruttando il calore geotermico del terreno."
             },
 
             new Question
             {
                 Id = 29,
-                Text = "Quale animale viene tradizionalmente allevato in Islanda ed è noto per il suo mantello resistente al freddo?",
+                Text = "Se senti parlare di 'Golden Circle' in un viaggio in Islanda, a cosa si riferiscono?",
                 Answers = new()
                 {
-                    "Cammello",
-                    "Pecora islandese",
-                    "Alpaca",
-                    "Yak"
+                    "A un itinerario turistico tra alcune attrazioni famose",
+                    "A una gara per trovare l'oro",
+                    "A un anello indossato dai troll",
+                    "A una pista da bowling"
                 },
-                CorrectAnswer = 1,
-                Explanation = "La pecora islandese è una razza allevata da secoli sull'isola ed è adattata al clima rigido."
+                CorrectAnswer = 0,
+                Explanation = "Il Golden Circle è un itinerario turistico molto conosciuto che comprende, tra le altre tappe, Þingvellir, l'area di Geysir e la cascata Gullfoss."
             },
 
             new Question
             {
                 Id = 30,
-                Text = "Quale città islandese è spesso considerata la capitale del nord del Paese?",
+                Text = "Quale consiglio è più sensato quando visiti una spiaggia islandese con onde forti?",
                 Answers = new()
                 {
-                    "Vík",
-                    "Höfn",
-                    "Akureyri",
-                    "Keflavík"
+                    "Osservare il mare da una distanza sicura",
+                    "Dare le spalle alle onde per una foto",
+                    "Avvicinarsi il più possibile all'acqua",
+                    "Raccogliere una grande onda come souvenir"
                 },
-                CorrectAnswer = 2,
-                Explanation = "Akureyri è uno dei principali centri urbani dell'Islanda settentrionale ed è spesso chiamata la capitale del nord."
+                CorrectAnswer = 0,
+                Explanation = "Alcune spiagge islandesi hanno onde improvvise e pericolose. È importante rispettare le indicazioni e mantenere una distanza di sicurezza."
             }
         };
 
